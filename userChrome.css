@@ -305,10 +305,11 @@ tab:hover[muted] .tab-label::before {
   transition: opacity 0.5s ease-in-out 0.1s;
 }
 
-/* 3. Hovered and selected tabs fade back in immediately (delay 0s). */
+/* 3. Hovered, selected, and multiselected tabs fade back in immediately (delay 0s). */
 .tabbrowser-tab:hover > .tab-stack,
-.tabbrowser-tab[selected] > .tab-stack {
-  opacity:          1;
+.tabbrowser-tab[selected] > .tab-stack,
+.tabbrowser-tab[multiselected] > .tab-stack {
+  opacity: 1;
   transition-delay: 0s;
 }
 
@@ -492,7 +493,8 @@ tab:hover[muted] .tab-label::before {
 #remote-control-box,
 #identity-box,
 #taskbar-tabs-button,
-#urlbar-revert-button-container { display: none !important; }
+#urlbar-revert-button-container,
+#fxa-toolbar-menu-button { display: none !important; }
 
 #trust-icon-container { height: unset !important; }
 
@@ -600,3 +602,48 @@ menupopup :is(menu, menuitem):not([disabled="true"]):is(:hover, [_moz-menuactive
 menupopup :is(menu, menuitem)[disabled="true"]:is(:hover, [_moz-menuactive]) {
   background-color: var(--lwt-accent-color) !important;
 }
+
+/* ====================================================================
+ * § 10 GLIDE BROWSER — MODE INDICATOR (LWT-SYNCED)
+ * ==================================================================== */
+
+
+toolbar #glide-toolbar-mode-button.glide-mode-button {
+  -moz-window-dragging: no-drag !important;
+  pointer-events: auto !important;
+  opacity: 0.35 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  font-size: var(--tab-font-size) !important;
+  text-transform: lowercase !important;
+  color: var(--lwt-text-color) !important;
+  transition: opacity 0.5s ease-in-out 0.1s, color 0.25s ease !important;
+}
+
+/* Hide the empty .toolbarbutton-text label & ::after pseudo-element seen in Inspector */
+toolbar #glide-toolbar-mode-button.glide-mode-button > .toolbarbutton-text,
+toolbar #glide-toolbar-mode-button.glide-mode-button::after {
+  display: none !important;
+}
+
+/* Brighten on hover (both direct hover and nav-bar hover) */
+toolbar #glide-toolbar-mode-button.glide-mode-button:hover,
+#nav-bar:hover toolbar #glide-toolbar-mode-button.glide-mode-button,
+#nav-bar:hover #glide-toolbar-mode-button.glide-mode-button {
+  opacity: 1 !important;
+  transition-delay: 0s !important;
+}
+
+/* Optional: Hide the indicator completely when in normal mode, only show in insert/hint/visual */
+
+/* #glide-toolbar-mode-button[label="normal"],
+#glide-toolbar-mode-button[data-mode="normal"] {
+  display: none !important;
+} */
